@@ -151,6 +151,82 @@ If you just want to run the dashboard without dealing with terminal commands:
 
 ---
 
+### 🐳 Docker Setup
+
+If you prefer running with Docker (no local Node.js/Python required):
+
+#### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) installed and running
+
+#### Quick Start
+
+```bash
+# Pull and run the latest image
+docker run -d \
+  --name shadowbroker \
+  -p 3000:3000 \
+  -p 8000:8000 \
+  -e AISSTREAM_API_KEY=your_key_here \
+  -e N2YO_API_KEY=your_key_here \
+  -e OPENSKY_CLIENT_ID=your_id_here \
+  -e OPENSKY_CLIENT_SECRET=your_secret_here \
+  ghcr.io/zachatrocity/shadowbroker:latest
+```
+
+Then open http://localhost:3000 in your browser.
+
+#### With Docker Compose
+
+Create a `docker-compose.yml`:
+
+```yaml
+version: '3.8'
+
+services:
+  shadowbroker:
+    image: ghcr.io/zachatrocity/shadowbroker:latest
+    container_name: shadowbroker
+    ports:
+      - "3000:3000"
+      - "8000:8000"
+    environment:
+      - AISSTREAM_API_KEY=${AISSTREAM_API_KEY}
+      - N2YO_API_KEY=${N2YO_API_KEY}
+      - OPENSKY_CLIENT_ID=${OPENSKY_CLIENT_ID}
+      - OPENSKY_CLIENT_SECRET=${OPENSKY_CLIENT_SECRET}
+      - LTA_ACCOUNT_KEY=${LTA_ACCOUNT_KEY}
+    restart: unless-stopped
+```
+
+Then run:
+
+```bash
+docker compose up -d
+```
+
+#### Building Locally
+
+```bash
+# Clone the repo
+git clone https://github.com/zachatrocity/Shadowbroker.git
+cd Shadowbroker
+
+# Build the image
+docker build -t shadowbroker .
+
+# Run locally
+docker run -d \
+  --name shadowbroker \
+  -p 3000:3000 \
+  -p 8000:8000 \
+  -e AISSTREAM_API_KEY=your_key_here \
+  -e N2YO_API_KEY=your_key_here \
+  shadowbroker
+```
+
+---
+
 ### 💻 Developer Setup
 
 If you want to modify the code or run from source:
