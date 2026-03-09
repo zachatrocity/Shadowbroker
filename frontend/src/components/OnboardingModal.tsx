@@ -71,6 +71,7 @@ const OnboardingModal = React.memo(function OnboardingModal({ onClose, onOpenSet
         <AnimatePresence>
             {/* Backdrop */}
             <motion.div
+                key="onboarding-backdrop"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -80,6 +81,7 @@ const OnboardingModal = React.memo(function OnboardingModal({ onClose, onOpenSet
 
             {/* Modal */}
             <motion.div
+                key="onboarding-modal"
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
